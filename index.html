@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For Boumbim 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  overflow:hidden;
+  background:#000;
+}
+#bg{
+  position:fixed;
+  inset:0;
+  background:url("bg.jpg") center/cover no-repeat;
+  animation:softMove 18s ease-in-out infinite alternate;
+  filter:brightness(1.05);
+}
+@keyframes softMove{
+  from{transform:scale(1);}
+  to{transform:scale(1.04);}
+}
+
+#overlay{position:fixed; inset:0; pointer-events:none;}
+
+#gift{
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:90px;
+  cursor:pointer;
+  pointer-events:auto;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(1.08)}
+}
+
+.fire{
+  position:absolute;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%);
+  font-family:'Pacifico',cursive;
+  font-size:70px;
+  color:#ffd54f;
+  text-shadow:0 0 15px #ff6,0 0 35px gold;
+  animation:fire 2.5s ease-out forwards;
+}
+@keyframes fire{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0)}
+  40%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}
+  100%{opacity:0;transform:translate(-50%,-90%) scale(1)}
+}
+
+.snow{
+  position:absolute;
+  top:-10px;
+  font-size:14px;
+  opacity:.8;
+  animation:snow linear infinite;
+}
+@keyframes snow{to{transform:translateY(110vh)}}
+
+#penguin{
+  position:absolute;
+  bottom:40px;
+  left:-120px;
+  font-size:70px;
+  display:none;
+  animation:walk 9s linear forwards;
+}
+@keyframes walk{to{left:110%}}
+
+#cat{
+  position:absolute;
+  bottom:35px;
+  right:-120px;
+  font-size:70px;
+  display:none;
+  animation:cat 4s ease-out forwards;
+}
+@keyframes cat{to{right:40px}}
+
+#controls{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+}
+button{
+  border:none;
+  padding:10px 16px;
+  border-radius:25px;
+  font-family:'Playfair Display',serif;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="overlay"></div>
+
+<div id="gift">🎁</div>
+<div id="penguin">🐧</div>
+<div id="cat">🐱</div>
+
+<div id="controls">
+  <button onclick="snow()">❄ Snow</button>
+  <button onclick="penguin()">🐧</button>
+  <button onclick="cat()">🐱</button>
+  <button onclick="music()">🎵</button>
+</div>
+
+<audio id="bgm" src="christmas.mp3" loop></audio>
+
+<script>
+const overlay=document.getElementById("overlay");
+
+gift.onclick=()=>{
+  for(let i=0;i<6;i++){
+    setTimeout(()=>{
+      const t=document.createElement("div");
+      t.className="fire";
+      t.innerText="Boumbim";
+      t.style.left=Math.random()*60+20+"%";
+      overlay.appendChild(t);
+      setTimeout(()=>t.remove(),2500);
+    },i*300);
+  }
+}
+
+function snow(){
+  for(let i=0;i<80;i++){
+    const s=document.createElement("div");
+    s.className="snow";
+    s.innerText="❄";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=Math.random()*6+6+"s";
+    overlay.appendChild(s);
+    setTimeout(()=>s.remove(),12000);
+  }
+}
+
+function penguin(){
+  penguinEl.style.display="block";
+}
+const penguinEl=document.getElementById("penguin");
+
+function cat(){
+  catEl.style.display="block";
+}
+const catEl=document.getElementById("cat");
+
+function music(){
+  const m=document.getElementById("bgm");
+  m.paused?m.play():m.pause();
+}
+</script>
+
+</body>
+</html>
